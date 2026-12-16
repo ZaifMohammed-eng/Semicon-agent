@@ -1,0 +1,49 @@
+{
+  "engine": "qe:9ad5f371f023",
+  "points": {
+    "ZrO2|none|0.0000|cubic": {
+      "point": {
+        "host": "ZrO2",
+        "dopant": "none",
+        "dopant_fraction": 0.0,
+        "phase": "cubic"
+      },
+      "low": {
+        "band_gap_ev": 3.303799999999999,
+        "k": 50.83083723488385,
+        "unstable_modes_cm1": [],
+        "core_hours": 0.02109281712108188,
+        "_fidelity": "low"
+      },
+      "high": {
+        "band_gap_ev": 3.3187999999999995,
+        "k": 49.08561983807193,
+        "unstable_modes_cm1": [],
+        "core_hours": 0.06576641930474175,
+        "_fidelity": "high"
+      }
+    },
+    "HfO2|none|0.0000|cubic": {
+      "point": {
+        "host": "HfO2",
+        "dopant": "none",
+        "dopant_fraction": 0.0,
+        "phase": "cubic"
+      },
+      "low": {
+        "band_gap_ev": 3.7964,
+        "k": 35.90216783861002,
+        "unstable_modes_cm1": [],
+        "core_hours": 0.020756405062145655,
+        "_fidelity": "low"
+      },
+      "high": {
+        "band_gap_ev": 3.7917000000000005,
+        "k": 40.64860748599132,
+        "unstable_modes_cm1": [],
+        "core_hours": 0.06728806032074822,
+        "_fidelity": "high"
+      }
+    }
+  }
+}

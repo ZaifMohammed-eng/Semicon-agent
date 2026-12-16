@@ -1,0 +1,1031 @@
+{
+  "known_materials": {
+    "passed": 1.0,
+    "engine": "qe:9ad5f371f023",
+    "time": 1797456459.627648,
+    "materials": [
+      {
+        "material": "ZrO2|none|0.0000|cubic",
+        "checks": {
+          "lattice_a": {
+            "value": 5.113934129999999,
+            "range": [
+              5.05,
+              5.2
+            ],
+            "pass": 1.0
+          },
+          "band_gap_pbe_ev": {
+            "value": 3.3187999999999995,
+            "range": [
+              3.0,
+              4.0
+            ],
+            "pass": true
+          },
+          "k_electronic": {
+            "value": 5.813666835232,
+            "range": [
+              4.8,
+              6.5
+            ],
+            "pass": true
+          },
+          "zstar_metal": {
+            "value": 5.748960828218,
+            "range": [
+              5.3,
+              6.2
+            ],
+            "pass": true
+          }
+        },
+        "properties": {
+          "band_gap_pbe_ev": 3.3187999999999995,
+          "band_gap_ev": 3.3187999999999995,
+          "energy_per_atom_ev": -829.6748031414062,
+          "volume_per_atom_a3": 11.145104459752238,
+          "core_hours": 0.0729724313153161,
+          "lattice_a": 5.113934129999999,
+          "k": 49.08562148733994,
+          "k_electronic": 5.813666835232,
+          "unstable_modes_cm1": [],
+          "zstar_metal": 5.748960828218
+        }
+      }
+    ],
+    "core_hours": 0.0729724313153161
+  },
+  "calibration": {
+    "passed": true,
+    "engine": "qe:9ad5f371f023",
+    "time": 1797456780.6857526,
+    "points": [
+      {
+        "point": "ZrO2|none|0.0000|cubic",
+        "high": {
+          "band_gap_ev": 3.3187999999999995,
+          "k": 49.085621203416146,
+          "lattice_a": 5.113934128,
+          "core_hours": 0.06722466932402717
+        },
+        "low": {
+          "band_gap_ev": 3.303799999999999,
+          "k": 50.830808370326004,
+          "core_hours": 0.020813750823338827
+        },
+        "err_gap_ev": 0.015000000000000568,
+        "err_k": 1.745187166909858,
+        "potential_lattice_error": -0.00743868862965269
+      },
+      {
+        "point": "HfO2|none|0.0000|cubic",
+        "high": {
+          "band_gap_ev": 3.7917000000000005,
+          "k": 40.64860215103581,
+          "lattice_a": 5.083868714,
+          "core_hours": 0.06665379193094041
+        },
+        "low": {
+          "band_gap_ev": 3.7964,
+          "k": 35.9021487299656,
+          "core_hours": 0.021291193962097166
+        },
+        "err_gap_ev": 0.004699999999999704,
+        "err_k": 4.746453421070207,
+        "potential_lattice_error": null,
+        "potential_note": "no Buckingham charges for ['Hf']"
+      }
+    ],
+    "low_tier_error": {
+      "band_gap_ev": 0.009850000000000136,
+      "k": 3.2458202939900325
+    },
+    "measured_cost_ratio_high_over_low": 3.1796374971444172,
+    "potential_lattice_error": {
+      "ZrO2|none|0.0000|cubic": -0.00743868862965269,
+      "HfO2|none|0.0000|cubic": null
+    },
+    "core_hours": 0.17827693594826594
+  },
+  "benchmark": {
+    "passed": false,
+    "engine": "qe:9ad5f371f023",
+    "time": 1797462250.2373147,
+    "n_points": 2,
+    "n_hits_in_space": 0,
+    "summary": {
+      "random": {
+        "hit_rate": 0.0,
+        "median_cost_to_first_hit": null,
+        "iqr_cost_to_first_hit": null,
+        "median_regret": 0.0,
+        "false_approval_rate": 0.0
+      },
+      "low_only": {
+        "hit_rate": 0.0,
+        "median_cost_to_first_hit": null,
+        "iqr_cost_to_first_hit": null,
+        "median_regret": null,
+        "false_approval_rate": 0.0
+      },
+      "bo": {
+        "hit_rate": 0.0,
+        "median_cost_to_first_hit": null,
+        "iqr_cost_to_first_hit": null,
+        "median_regret": 0.0,
+        "false_approval_rate": 0.0
+      },
+      "mf_bo": {
+        "hit_rate": 0.0,
+        "median_cost_to_first_hit": null,
+        "iqr_cost_to_first_hit": null,
+        "median_regret": 0.0,
+        "false_approval_rate": 0.0
+      }
+    },
+    "budget_cost_units": 96.0,
+    "runs": [
+      {
+        "strategy": "random",
+        "seed": 0,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 1,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 2,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 3,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 4,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 5,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 6,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 7,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 8,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 9,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 10,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 11,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 12,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 13,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 14,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 15,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 16,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 17,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 18,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "random",
+        "seed": 19,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 0,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 1,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 2,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 3,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 4,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 5,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 6,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 7,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 8,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 9,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 10,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 11,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 12,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 13,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 14,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 15,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 16,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 17,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 18,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "low_only",
+        "seed": 19,
+        "first_hit": null,
+        "spent": 2.0,
+        "evals": 2,
+        "regret": null,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 0,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 1,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 2,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 3,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 4,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 5,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 6,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 7,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 8,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 9,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 10,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 11,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 12,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 13,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 14,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 15,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 16,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 17,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 18,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "bo",
+        "seed": 19,
+        "first_hit": null,
+        "spent": 16.0,
+        "evals": 2,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 0,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 1,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 2,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 3,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 4,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 5,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 6,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 7,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 8,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 9,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 10,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 11,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 12,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 13,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 14,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 15,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 16,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 17,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 18,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      },
+      {
+        "strategy": "mf_bo",
+        "seed": 19,
+        "first_hit": null,
+        "spent": 18.0,
+        "evals": 4,
+        "regret": 0.0,
+        "approvals": 0,
+        "false_approvals": 0,
+        "n_hits_in_space": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+# Small real demo: undoped cubic ZrO2 and HfO2 (2 design points); monoclinic is still computed as the hull reference.
+# Runs on a laptop (2-8 cores) in about an hour. Uses the specs from the packaged defaults.
+workdir: demo_work
+batch_size: 2
+max_iterations: 4
+
+design_space:
+  hosts: [ZrO2, HfO2]
+  dopants: [none]
+  fractions: [0.0]
+  phases: [cubic]             # monoclinic DFPT (12 atoms) takes ~2 h per tier on 2 cores; add it on a cluster
+
+executables:
+  # conda-forge install (see README); adjust the prefix to your environment
+  pw: ~/miniforge3/envs/semicon/bin/pw.x
+  ph: ~/miniforge3/envs/semicon/bin/ph.x
+  dynmat: ~/miniforge3/envs/semicon/bin/dynmat.x
+  pp: ~/miniforge3/envs/semicon/bin/pp.x
+  lmp: ~/miniforge3/envs/semicon/bin/lmp
+  mpi_prefix: "mpirun -np 4"
+
+qe:
+  pseudo_dir: ~/miniforge3/envs/semicon/share/sssp     # wherever the SSSP UPF files live
+
+md:
+  supercell: [3, 3, 3]
+  equil_ps: 2.0
+  prod_ps: 10.0
+  diffusion_temps_k: [1600, 1900, 2200]
+
+validation:
+  calibration_points:
+    - {host: ZrO2, dopant: none, dopant_fraction: 0.0, phase: cubic}
+    - {host: HfO2, dopant: none, dopant_fraction: 0.0, phase: cubic}

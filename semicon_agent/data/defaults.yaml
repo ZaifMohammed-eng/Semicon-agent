@@ -1,0 +1,165 @@
+# Default configuration. A user config (YAML) is deep-merged on top of this file.
+# Every number here that is not a pure software setting is a starting value to be
+# checked against your own site data before it drives decisions.
+
+workdir: runs
+batch_size: 2              # candidates proposed per iteration
+max_iterations: 6
+docs_dir: null             # folder of .md/.txt/.pdf notes, patents, datasheets for RAG
+references_dir: null       # CIFs for hull reference phases, e.g. La2O3.cif, Al2O3.cif
+
+specs:
+  min_k: 20.0              # static dielectric constant (DFPT, electronic + ionic), trace/3
+  min_band_gap_ev: 5.0     # compared after the configured gap correction
+  min_cbo_ev: null         # conduction-band offset to Si; needs qe.band_offset and an interface model
+  max_diffusivity_cm2_s: 1.0e-12   # O diffusivity at the anneal temperature (Arrhenius-extrapolated)
+  max_e_hull_ev: 0.05      # eV/atom above the reference hull computed with the same QE settings
+  required: [k, band_gap, diffusivity]   # specs that must PASS (not merely be unverified)
+
+design_space:
+  hosts: [HfO2, ZrO2, Hf0.5Zr0.5O2]
+  dopants: [none, Si, Al, Y, La]
+  fractions: [0.0, 0.125, 0.25]
+  phases: [cubic, monoclinic]
+
+guardrails:
+  thermal_budget_k: 673.15          # 400 C = BEOL. Set per integration scheme (gate-first, RMG, DRAM).
+  allow_pyrophoric: false           # TMA is pyrophoric: allowed only if the site policy says so
+  banned_precursors: [AsH3, PH3, B2H6, Ni(CO)4, SiH4, GeH4, AsCl3]
+  max_core_hours: 2000.0            # hard budget for one discovery run
+
+# ALD precursor table used by the planner and the guardrails.
+# ALD windows are approximate literature ranges; replace with your tool qualification data.
+precursors:
+  Hf:
+    - {name: TEMAHf, co_reactants: [H2O, O3], ald_window_k: [473, 573], hazards: [flammable, water_reactive]}
+    - {name: HfCl4, co_reactants: [H2O], ald_window_k: [573, 773], hazards: [corrosive, hcl_byproduct]}
+  Zr:
+    - {name: TEMAZr, co_reactants: [H2O, O3], ald_window_k: [473, 573], hazards: [flammable, water_reactive]}
+    - {name: ZrCl4, co_reactants: [H2O], ald_window_k: [573, 773], hazards: [corrosive, hcl_byproduct]}
+  Al:
+    - {name: TMA, co_reactants: [H2O, O3], ald_window_k: [423, 573], hazards: [pyrophoric, water_reactive]}
+  Si:
+    - {name: BDEAS, co_reactants: [O3], ald_window_k: [523, 623], hazards: [flammable]}
+  Y:
+    - {name: Y(MeCp)3, co_reactants: [H2O], ald_window_k: [473, 573], hazards: [air_sensitive]}
+  La:
+    - {name: La(iPrCp)3, co_reactants: [H2O, O3], ald_window_k: [473, 573], hazards: [air_sensitive]}
+
+executables:
+  pw: pw.x
+  ph: ph.x
+  dynmat: dynmat.x
+  pp: pp.x
+  lmp: lmp
+  mpi_prefix: ""            # e.g. "mpirun -np 8" (local) ; with Slurm, srun is added automatically
+
+compute:
+  backend: local            # local | slurm
+  timeout_s: 172800
+  max_retries: 3
+  slurm:
+    partition: null
+    account: null
+    nodes: 1
+    ntasks_per_node: 32
+    time: "12:00:00"
+    poll_s: 30
+    extra_directives: []
+    modules: []             # e.g. ["module load qe/7.3 lammps/2Aug2023"]
+
+qe:
+  pseudo_dir: /usr/share/espresso/pseudo
+  sssp_json: null           # path to the official SSSP JSON; overrides pseudo_map when given
+  # SSSP efficiency files as shipped by the Debian/Ubuntu package quantum-espresso-data-sssp.
+  # Cutoffs (Ry) are the SSSP-efficiency recommendations as we understand them: confirm with sssp_json.
+  pseudo_map:
+    O:  {file: O.pbe-n-kjpaw_psl.0.1.UPF, ecutwfc: 50, dual: 8}
+    Zr: {file: Zr_pbe_v1.uspp.F.UPF, ecutwfc: 30, dual: 8}
+    Hf: {file: Hf-sp.oncvpsp.upf, ecutwfc: 50, dual: 4}
+    Si: {file: Si.pbe-n-rrkjus_psl.1.0.0.UPF, ecutwfc: 30, dual: 8}
+    Al: {file: Al.pbe-n-kjpaw_psl.1.0.0.UPF, ecutwfc: 30, dual: 8}
+    Y:  {file: Y_pbe_v1.uspp.F.UPF, ecutwfc: 35, dual: 8}
+    La: {file: La.paw.z_11.atompaw.wentzcovitch.v1.2.upf, ecutwfc: 40, dual: 8}
+    Ti: {file: ti_pbe_v1.4.uspp.F.UPF, ecutwfc: 35, dual: 8}
+  kspacing: 0.30            # 1/Angstrom (2*pi included); smaller = denser k-mesh
+  conv_thr_per_atom: 1.0e-10
+  extra_bands: 8            # empty bands so pw.x reports the HOMO/LUMO gap
+  relax: vc-relax           # none | relax | vc-relax
+  dielectric: true          # DFPT epsilon via ph.x + dynmat.x
+  gap_correction: none      # none | scissor ; PBE underestimates oxide gaps by roughly 1-2 eV
+  scissor_ev: 0.0           # calibrate against HSE06/GW or experiment for your materials
+  pbe_max_underestimate_ev: 2.0   # with no correction, a PBE gap this far below spec counts as a fail
+  band_offset: false        # requires an interface model, see README
+  low_fidelity:             # cheap tier for multi-fidelity BO: no relaxation, coarse k-mesh, lower cutoff
+    kspacing: 0.55
+    ecut_scale: 0.75
+    relax: none
+
+planner:
+  beta: 2.0                 # UCB exploration weight
+  length_scale: 1.5
+  fidelity_cost: {low: 1.0, high: 8.0}       # relative cost; replaced by measured core-hours once known
+  promote_if_std_below: 1.0 # run the high tier once the GP std at a point drops below this x the calibrated low-tier error
+  default_low_error: {band_gap_ev: 0.3, k: 3.0}   # used until fidelity calibration has run
+
+validation:
+  require: [known_materials, calibration]    # add 'benchmark' to also require a passing oracle benchmark
+  # Known materials the physics must reproduce before discovery starts. Ranges are broad sanity
+  # windows for PBE + SSSP; tighten them with your own trusted reference values.
+  known_materials:
+    - host: ZrO2
+      phase: cubic
+      checks:
+        lattice_a: [5.05, 5.20]       # A, PBE (conventional cubic)
+        band_gap_pbe_ev: [3.0, 4.0]
+        k_electronic: [4.8, 6.5]
+        zstar_metal: [5.3, 6.2]
+  calibration_points:               # evaluated at both fidelity tiers to measure the low-tier error
+    - {host: ZrO2, dopant: none, dopant_fraction: 0.0, phase: cubic}
+    - {host: HfO2, dopant: none, dopant_fraction: 0.0, phase: cubic}
+  benchmark:
+    seeds: 20
+    budget_evals: 12                # high-fidelity-equivalent evaluations per replay
+
+md:
+  potential:
+    style: buckingham       # buckingham | custom | mace
+    # Rigid-ion Buckingham + Coulomb (formal charges). ZrO2 and Y-O parameters as commonly
+    # attributed to Lewis & Catlow (J. Phys. C 18, 1149, 1985). Verify against the source before use.
+    # The agent refuses to trust MD unless the potential's relaxed lattice matches QE within
+    # md.lattice_tolerance.
+    charges: {Zr: 4.0, Y: 3.0, O: -2.0}
+    pairs:
+      Zr-O: [985.869, 0.3760, 0.0]
+      Y-O:  [1345.1, 0.3491, 0.0]
+      O-O:  [22764.0, 0.1490, 27.88]
+    cutoff: 10.0
+    kspace_accuracy: 1.0e-5
+    lines: []               # style=custom: raw pair_style/pair_coeff lines; {elements} is replaced
+    mace_model: null        # style=mace: path to a LAMMPS-compiled MACE model (ML-MACE build)
+  supercell: [3, 3, 3]      # of the conventional cell
+  timestep_ps: 0.001
+  equil_ps: 5.0
+  prod_ps: 20.0
+  diffusion_temps_k: [1600, 1900, 2200]
+  vacancy_fraction: 0.02    # extra O vacancies (fraction of O sites) to activate diffusion
+  lattice_tolerance: 0.03
+  msd_floor_a2: 0.01        # smallest MSD change (A^2) treated as resolvable
+  seed: 4928459
+
+mlip:
+  enabled: auto             # auto | true | false ; uses MACE through ASE when installed
+  model: medium
+
+llm:
+  enabled: false            # false = offline Bayesian planner only
+  base_url: http://localhost:8000/v1    # any OpenAI-compatible server: vLLM, Ollama, llama.cpp
+  model: semicon-architect
+  critic_model: null        # optional separate (larger) model for the critic review
+  api_key_env: LLM_API_KEY
+  temperature: 0.2
+  timeout_s: 180
+
+api:
+  engineers: {}             # {engineer_id: token}; the API refuses decisions without a matching token

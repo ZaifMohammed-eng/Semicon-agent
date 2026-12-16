@@ -1,0 +1,19 @@
+# conda/mamba environment (Linux x86_64 and macOS arm64 via conda-forge)
+#   mamba env create -f environment.yml && conda activate semicon && pip install -e ".[dev,api,mcp]"
+name: semicon
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - qe>=7.2            # pw.x, ph.x, dynmat.x, pp.x (tested with 7.6)
+  - lammps             # with KSPACE; tested with 22 Jul 2025
+  - openmpi
+  - ase>=3.23
+  - numpy
+  - scipy
+  - pyyaml
+  - pydantic>=2
+  - httpx
+  - pip
+  - pip:
+      - langgraph>=0.3
+      - langgraph-checkpoint-sqlite>=2.0

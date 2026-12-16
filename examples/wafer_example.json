@@ -1,0 +1,7 @@
+{
+  "wafer_id": "LOT001-W07",
+  "candidate_key": "ZrO2|none|0.0000|cubic|TEMAZr",
+  "measured": {"k": null, "band_gap_ev": null, "phase": null},
+  "predicted": {"k": null, "band_gap_ev": null, "band_gap_pbe_ev": null, "phase": "cubic"},
+  "_comment": "Fill measured values from ellipsometry / C-V / XRD and predicted values from the run's summary.json, then: semicon-agent -c site.yaml metrology wafer.json"
+}

@@ -1,0 +1,300 @@
+{
+  "run_id": "demo-3",
+  "status": "exhausted",
+  "iteration": 2,
+  "core_hours": 2.241722413036559,
+  "decision": null,
+  "specs": {
+    "min_k": 20.0,
+    "min_band_gap_ev": 5.0,
+    "min_cbo_ev": null,
+    "max_diffusivity_cm2_s": 1e-12,
+    "max_e_hull_ev": 0.05,
+    "required": [
+      "k",
+      "band_gap",
+      "diffusivity"
+    ]
+  },
+  "results": [
+    {
+      "candidate": {
+        "host": "ZrO2",
+        "dopant": "none",
+        "dopant_fraction": 0.0,
+        "phase": "cubic",
+        "precursors": [
+          "TEMAZr"
+        ],
+        "co_reactant": "H2O",
+        "deposition_temp_k": 523.0,
+        "anneal_temp_k": 673.15,
+        "rationale": "MF-BO UCB=3.57, tier=high, n_obs=2"
+      },
+      "metrics": {
+        "_fidelity": "high",
+        "n_atoms_dft": 3,
+        "screen": {
+          "engine": "lammps-buckingham",
+          "volume_change": -0.02561370101947469,
+          "pe_per_atom_ev": -36.586171909715
+        },
+        "relax": {
+          "volume_change": -0.0035500127068680554,
+          "pressure_kbar": -0.01
+        },
+        "band_gap_ev": 3.3187999999999995,
+        "band_gap_pbe_ev": 3.3187999999999995,
+        "energy_per_atom_ev": -829.6748031414062,
+        "volume_per_atom_a3": 11.145104446676086,
+        "lattice_a_conv": 5.113934128,
+        "k": 49.08563839200707,
+        "k_electronic": 5.813666863463001,
+        "unstable_modes_cm1": [],
+        "zstar_by_element": {
+          "Zr": 5.748960815067,
+          "O": -2.874874754175
+        },
+        "e_hull_ev": 0.07171470140497149,
+        "md": {
+          "runs": [
+            {
+              "temp_k": 1600.0,
+              "d_o_cm2_s": 2.310435475007529e-06,
+              "d_cation_cm2_s": 0.0,
+              "resolution_floor_cm2_s": 1.6666666666666667e-08,
+              "resolved": true,
+              "melted": false,
+              "t_prod_ps": 10.0,
+              "final_msd_o_a2": 1.70211,
+              "mean_volume_a3": 3685.3410891089115,
+              "core_hours": 0.01581940452257792,
+              "seconds": 28.47492814064026
+            },
+            {
+              "temp_k": 1900.0,
+              "d_o_cm2_s": 3.4473525669978932e-06,
+              "d_cation_cm2_s": 1.4442174796747488e-09,
+              "resolution_floor_cm2_s": 1.6666666666666667e-08,
+              "resolved": true,
+              "melted": false,
+              "t_prod_ps": 10.0,
+              "final_msd_o_a2": 2.65769,
+              "mean_volume_a3": 3715.641386138614,
+              "core_hours": 0.015707381301456026,
+              "seconds": 28.27328634262085
+            },
+            {
+              "temp_k": 2200.0,
+              "d_o_cm2_s": 3.9134877747666375e-06,
+              "d_cation_cm2_s": 0.0,
+              "resolution_floor_cm2_s": 1.6666666666666667e-08,
+              "resolved": true,
+              "melted": false,
+              "t_prod_ps": 10.0,
+              "final_msd_o_a2": 2.94173,
+              "mean_volume_a3": 3743.9754455445554,
+              "core_hours": 0.015595403909683227,
+              "seconds": 28.07172703742981
+            }
+          ],
+          "arrhenius": {
+            "ok": true,
+            "ea_ev": 0.2714389050481795,
+            "d0_cm2_s": 1.6989589506002386e-05,
+            "d_target_cm2_s": 1.577460378740237e-07,
+            "t_target_k": 673.15,
+            "n_points": 3,
+            "r2": 0.9605073283196786,
+            "d_target_interval_cm2_s": [
+              6.495975231126362e-11,
+              0.00038306507613697084
+            ]
+          },
+          "core_hours": 0.04712218973371717,
+          "seconds": 84.81994152069092,
+          "lattice_mismatch": -0.007438761111527192,
+          "md_cell": {
+            "n_atoms": 320,
+            "background_charge": 8
+          }
+        },
+        "diffusivity_cm2_s": 1.577460378740237e-07,
+        "diffusivity_interval_cm2_s": [
+          6.495975231126362e-11,
+          0.00038306507613697084
+        ]
+      },
+      "specs": {
+        "band_gap": "unverified",
+        "k": "pass",
+        "e_hull": "fail",
+        "diffusivity": "fail"
+      },
+      "stages": [
+        {
+          "stage": "build",
+          "status": "ok",
+          "detail": "",
+          "seconds": 0.0006356239318847656,
+          "core_hours": 0.0,
+          "artifacts": {}
+        },
+        {
+          "stage": "screen",
+          "status": "ok",
+          "detail": "",
+          "seconds": 1.7273085117340088,
+          "core_hours": 0.0009571940369076199,
+          "artifacts": {}
+        },
+        {
+          "stage": "dft_relax",
+          "status": "ok",
+          "detail": "",
+          "seconds": 25.469057083129883,
+          "core_hours": 0.014144208696153428,
+          "artifacts": {}
+        },
+        {
+          "stage": "dft_gap",
+          "status": "ok",
+          "detail": "",
+          "seconds": 6.994196891784668,
+          "core_hours": 0.0038837113645341648,
+          "artifacts": {}
+        },
+        {
+          "stage": "dfpt_k",
+          "status": "ok",
+          "detail": "",
+          "seconds": 83.71437668800354,
+          "core_hours": 0.04650705827607048,
+          "artifacts": {}
+        },
+        {
+          "stage": "hull",
+          "status": "ok",
+          "detail": "",
+          "seconds": 1796.9046442508698,
+          "core_hours": 0.9982555291387771,
+          "artifacts": {}
+        },
+        {
+          "stage": "md_diffusion",
+          "status": "ok",
+          "detail": "",
+          "seconds": 86.5120120048523,
+          "core_hours": 0.04802342057228093,
+          "artifacts": {}
+        }
+      ],
+      "notes": [],
+      "approved_by_critic": false,
+      "workdir": "/home/claude/demo/work/runs/demo-3/candidates/high/ZrO2_none_0p0000_cubic"
+    },
+    {
+      "candidate": {
+        "host": "HfO2",
+        "dopant": "none",
+        "dopant_fraction": 0.0,
+        "phase": "cubic",
+        "precursors": [
+          "TEMAHf"
+        ],
+        "co_reactant": "H2O",
+        "deposition_temp_k": 523.0,
+        "anneal_temp_k": 673.15,
+        "rationale": "MF-BO UCB=3.48, tier=high, n_obs=2"
+      },
+      "metrics": {
+        "_fidelity": "high",
+        "n_atoms_dft": 3,
+        "relax": {
+          "volume_change": 0.002286413974915469,
+          "pressure_kbar": 0.09
+        },
+        "band_gap_ev": 3.7917000000000005,
+        "band_gap_pbe_ev": 3.7917000000000005,
+        "energy_per_atom_ev": -891.7402859848145,
+        "volume_per_atom_a3": 10.949687741424952,
+        "lattice_a_conv": 5.083868714,
+        "k": 40.64860214688995,
+        "k_electronic": 5.210165776398,
+        "unstable_modes_cm1": [],
+        "zstar_by_element": {
+          "Hf": 5.504887910334001,
+          "O": -2.7523766884279994
+        },
+        "e_hull_ev": 0.09132346443357164
+      },
+      "specs": {
+        "band_gap": "unverified",
+        "k": "pass",
+        "e_hull": "fail",
+        "diffusivity": "unverified"
+      },
+      "stages": [
+        {
+          "stage": "build",
+          "status": "ok",
+          "detail": "",
+          "seconds": 0.0002560615539550781,
+          "core_hours": 0.0,
+          "artifacts": {}
+        },
+        {
+          "stage": "screen",
+          "status": "skipped",
+          "detail": "no Buckingham charges for ['Hf']",
+          "seconds": 0.00016117095947265625,
+          "core_hours": 0.0,
+          "artifacts": {}
+        },
+        {
+          "stage": "dft_relax",
+          "status": "ok",
+          "detail": "",
+          "seconds": 21.695836544036865,
+          "core_hours": 0.01205107569694519,
+          "artifacts": {}
+        },
+        {
+          "stage": "dft_gap",
+          "status": "ok",
+          "detail": "",
+          "seconds": 6.743945360183716,
+          "core_hours": 0.0037452949417962067,
+          "artifacts": {}
+        },
+        {
+          "stage": "dfpt_k",
+          "status": "ok",
+          "detail": "",
+          "seconds": 92.81413531303406,
+          "core_hours": 0.05156260251998912,
+          "artifacts": {}
+        },
+        {
+          "stage": "hull",
+          "status": "ok",
+          "detail": "",
+          "seconds": 1912.7069573402405,
+          "core_hours": 1.0625923177931047,
+          "artifacts": {}
+        },
+        {
+          "stage": "md_diffusion",
+          "status": "skipped",
+          "detail": "no Buckingham charges for ['Hf']",
+          "seconds": 9.441375732421875e-05,
+          "core_hours": 0.0,
+          "artifacts": {}
+        }
+      ],
+      "notes": [],
+      "approved_by_critic": false,
+      "workdir": "/home/claude/demo/work/runs/demo-3/candidates/high/HfO2_none_0p0000_cubic"
+    }
+  ]
+}

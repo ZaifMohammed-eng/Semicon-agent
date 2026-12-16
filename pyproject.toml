@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "semicon-agent"
+version = "0.1.0"
+description = "Agentic high-k dielectric discovery loop driving Quantum ESPRESSO and LAMMPS"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "ase>=3.23",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pyyaml>=6",
+    "pydantic>=2.5",
+    "httpx>=0.25",
+    "langgraph>=0.3",
+    "langgraph-checkpoint-sqlite>=2.0",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.27"]
+mcp = ["mcp>=1.2"]
+mlip = ["mace-torch>=0.3"]
+pdf = ["pypdf>=4"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+semicon-agent = "semicon_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["semicon_agent*"]
+
+[tool.setuptools.package-data]
+semicon_agent = ["data/*.yaml"]
+
+[tool.pytest.ini_options]
+markers = ["slow: runs real pw.x / lmp jobs (minutes)"]

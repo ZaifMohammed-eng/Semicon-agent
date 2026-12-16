@@ -1,0 +1,51 @@
+# Production-style site config: full design space on a Slurm cluster, with LLM priors.
+workdir: /scratch/$USER/semicon-agent
+docs_dir: /projects/highk/literature          # your notes, datasheets, papers (md/txt/pdf)
+references_dir: /projects/highk/references    # La2O3.cif, Al2O3.cif, Y2O3.cif, SiO2.cif for the hull
+batch_size: 4
+max_iterations: 10
+
+executables:
+  pw: pw.x
+  ph: ph.x
+  dynmat: dynmat.x
+  pp: pp.x
+  lmp: lmp
+  mpi_prefix: ""            # srun is added by the Slurm backend
+
+compute:
+  backend: slurm
+  slurm:
+    partition: compute
+    account: highk-proj
+    nodes: 1
+    ntasks_per_node: 64
+    time: "24:00:00"
+    modules: ["module load qe/7.6 lammps/22Jul2025"]
+
+qe:
+  pseudo_dir: /software/sssp/SSSP_1.3.0_PBE_efficiency
+  sssp_json: /software/sssp/SSSP_1.3.0_PBE_efficiency.json
+  gap_correction: scissor
+  scissor_ev: 0.0           # set from calibration: semicon-agent metrology reports suggested_scissor_ev
+
+md:
+  potential:
+    style: mace             # LAMMPS built with ML-MACE
+    mace_model: /software/mace/mace-mp-medium-lammps.model
+
+guardrails:
+  thermal_budget_k: 673.15
+  allow_pyrophoric: true    # only if your site policy qualifies TMA handling
+  max_core_hours: 50000
+
+llm:
+  enabled: true
+  base_url: http://vllm.internal:8000/v1
+  model: semicon-architect
+
+validation:
+  require: [known_materials, calibration, benchmark]
+
+api:
+  engineers: {eng-fab-04: "replace-with-a-long-random-token"}
