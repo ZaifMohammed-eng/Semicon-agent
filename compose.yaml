@@ -1,0 +1,15 @@
+# REST API: docker compose up -d
+# First copy docker/site.yaml to site.yaml and add an engineer token under api.engineers.
+services:
+  semicon-agent:
+    image: ghcr.io/zaifmohammed-eng/semicon-agent:latest
+    build: .
+    command: ["api", "--host", "0.0.0.0"]
+    ports: ["127.0.0.1:8080:8080"]   # this machine only; put HTTPS in front before exposing it
+    volumes:
+      - semicon-data:/data
+      - ./site.yaml:/config/site.yaml:ro
+    shm_size: 1gb
+    restart: unless-stopped
+volumes:
+  semicon-data:

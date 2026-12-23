@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+.pytest_cache
+**/__pycache__
+*.egg-info
+*.sqlite
+runs
+work
+demo_work
+tests
+docs
