@@ -1,0 +1,31 @@
+# Container config: the published demo (cubic ZrO2 and HfO2), run locally inside the container.
+workdir: /data/work
+batch_size: 2
+max_iterations: 4
+
+design_space:
+  hosts: [ZrO2, HfO2]
+  dopants: [none]
+  fractions: [0.0]
+  phases: [cubic]
+
+executables:
+  mpi_prefix: "mpirun -np 2"     # match the CPUs you give the container
+
+compute:
+  backend: local                 # sbatch is not available inside the image
+
+md:
+  supercell: [3, 3, 3]
+  equil_ps: 2.0
+  prod_ps: 10.0
+  diffusion_temps_k: [1600, 1900, 2200]
+
+validation:
+  calibration_points:
+    - {host: ZrO2, dopant: none, dopant_fraction: 0.0, phase: cubic}
+    - {host: HfO2, dopant: none, dopant_fraction: 0.0, phase: cubic}
+
+# For the REST API, add engineer tokens in your own copy of this file. Never commit them.
+# api:
+#   engineers: {your-id: "a-long-random-token"}

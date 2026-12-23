@@ -8,4 +8,4 @@ demo_work/
 work/
 *.sqlite
 tmp/
-site.yaml
+/site.yaml
